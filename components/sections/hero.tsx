@@ -6,8 +6,8 @@ import { Icon } from "@/components/icons";
 
 const PROOF = [
   { icon: "payments", label: "Payment gateways" },
-  { icon: "server", label: "Django REST APIs" },
-  { icon: "database", label: "Reconciliation" },
+  { icon: "server", label: "REST APIs & webhooks" },
+  { icon: "sparkle", label: "Voice AI agents" },
 ] as const;
 
 export function Hero() {
@@ -45,9 +45,10 @@ export function Hero() {
 
             <div className="rise" style={{ "--d": "120ms" } as CSSProperties}>
               <p className="mt-6 text-[17px] leading-[1.65] text-body">
-                I&rsquo;m {profile.name} — a backend engineer at Playto building fintech
-                infrastructure with Django and Django REST Framework. Invoicing, gateway
-                routing, automated payouts and reconciliation.
+                I&rsquo;m {profile.name} — a backend engineer who built fintech infrastructure at
+                Playto with Django, Django REST Framework, and Next.js. Invoicing, gateway
+                routing, automated payouts and reconciliation — plus AI voice agents built on
+                Vapi and Node.js.
               </p>
             </div>
 

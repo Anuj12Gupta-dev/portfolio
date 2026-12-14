@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 const siteUrl = "https://anuj-gupta-dev.vercel.app";
 const description =
-  "Backend engineer building fintech infrastructure with Django and Django REST Framework — payment gateway integrations, invoicing, automated payouts and reconciliation.";
+  "Backend engineer experienced in AI voice agents (Vapi, Gemini transcript QA), Node.js and Django REST APIs, PostgreSQL analytics, and fintech payment systems — 9 gateway integrations, payouts and reconciliation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "PostgreSQL",
+    "Vapi",
+    "Voice AI",
+    "LLM Evaluation",
+    "Node.js",
+    "Express.js",
+    "Stripe",
+    "Razorpay",
+    "Airwallex",
   ],
   authors: [{ name: "Anuj Gupta", url: siteUrl }],
   creator: "Anuj Gupta",

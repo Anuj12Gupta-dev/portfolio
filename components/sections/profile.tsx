@@ -5,13 +5,13 @@ import { Icon } from "@/components/icons";
 
 const SPEC = [
   { key: "role", value: "Backend Engineer" },
-  { key: "company", value: "Playto" },
+  { key: "experience", value: "Playto (Mar–Oct 2026)" },
   { key: "location", value: profile.location },
-  { key: "stack", value: "Django · DRF · PostgreSQL" },
-  { key: "status", value: "Open to opportunities" },
+  { key: "stack", value: "Node.js · Django · PostgreSQL" },
+  { key: "status", value: profile.status },
 ] as const;
 
-const FOCUS = ["Payments", "Reconciliation", "REST APIs", "Webhooks", "Ops tooling"];
+const FOCUS = ["Payments", "Reconciliation", "REST APIs", "Webhooks", "Voice AI", "Ops tooling"];
 
 export function Profile() {
   return (
@@ -67,8 +67,8 @@ export function Profile() {
                   <SpecTable rows={SPEC} className="mt-5" />
 
                   <p className="mt-5 text-[13.5px] leading-relaxed text-body">
-                    Currently shipping invoice, payout and reconciliation services used by
-                    merchants in production.
+                    Shipped production invoice, payout and reconciliation services for merchants at
+                    Playto, alongside live AI voice agents with LLM transcript QA.
                   </p>
                 </div>
               </BlueprintFrame>

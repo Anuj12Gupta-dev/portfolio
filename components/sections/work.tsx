@@ -8,6 +8,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 
 /** Each product gets its own wireframe so the grid reads as six things. */
 const PREVIEW: Record<string, PreviewKind> = {
+  VoxLedger: "chat",
   PeerPrep: "editor",
   Spendly: "dashboard",
   Socially: "feed",
@@ -26,8 +27,8 @@ export function Work() {
               id="work-heading"
               badge="Selected work"
               align="center"
-              title="Six products, all live"
-              lede="Real-time collaboration, AI tooling, social platforms and on-chain systems — each designed, built and deployed end to end."
+              title="Seven products, all live"
+              lede="Voice AI, real-time collaboration, AI tooling, social platforms and on-chain systems — each designed, built and deployed end to end."
             />
           </Reveal>
 
