@@ -1,47 +1,82 @@
 /**
- * Single source of truth for every piece of copy on the site.
- * Sections read from here so content edits never touch layout.
+ * Single source of truth for portfolio copy, structured directly from
+ * Anuj Gupta's updated resume (/public/Anuj_Gupta_FDE_Intern_Resume.pdf).
  */
 
 export const profile = {
   name: "Anuj Gupta",
-  role: "Backend Engineer",
-  location: "Kanpur, India",
-  status: "Open to opportunities",
+  firstName: "anuj",
+  role: "Backend Software Engineer",
+  location: "Kanpur, Uttar Pradesh",
+  timezone: "Asia/Kolkata",
+  timezoneCode: "IST",
+  status: "Open to software engineering roles",
   email: "anujguptaaj123@gmail.com",
   phone: "+91 9569513380",
   phoneHref: "tel:+919569513380",
   linkedin: "https://www.linkedin.com/in/anuj-gupta-b930a0264/",
-  linkedinHandle: "in/anuj-gupta",
+  linkedinHandle: "anuj-gupta-b930a0264",
   github: "https://github.com/Anuj12Gupta-dev",
   githubHandle: "Anuj12Gupta-dev",
   resume: "/Anuj_Gupta_FDE_Intern_Resume.pdf",
-  tagline:
-    "Backend engineer building fintech infrastructure and AI voice agents — payment gateways, reconciliation, Node.js/Django APIs, and Vapi workflows. Computer Science undergraduate.",
+  resumeDownloadName: "Anuj_Gupta_Resume.pdf",
+  blurb:
+    "Backend engineer building fintech payment systems, Node.js/Django APIs, PostgreSQL analytics, and AI voice agents.",
+  summary:
+    "Computer Science undergraduate and Backend Software Engineer Intern experienced in AI voice agents, Node.js/REST APIs, PostgreSQL analytics, and fintech payment systems. Built production Vapi voice AI workflows with prompt engineering, LLM evaluation, and Gemini transcript QA alongside 9 payment gateway integrations, signed webhooks, and reconciliation tools using Claude Code for rapid debugging and delivery.",
+  contactHeadline: {
+    pre: "Let's build something ",
+    accent: "great",
+    post: " together.",
+  },
+  contactBlurb:
+    "I'm currently open to software engineering and backend/AI roles. A question, a project idea, or just hi — my inbox is always open.",
+  recruiterNote: {
+    role: "Backend / Full-Stack / AI Voice Engineer · India / Remote",
+    focus: "Django · Node.js · PostgreSQL · Payment Systems · Vapi AI",
+  },
 } as const;
 
-export const about = {
-  lead: "I build the backend systems money moves through.",
-  paragraphs: [
-    "I'm a Computer Science undergraduate at Dr. A.P.J. Abdul Kalam Technical University and a Backend Software Engineer (intern at Playto, Mar–Oct 2026), where I built fintech infrastructure across Django, Django REST Framework, and Next.js.",
-    "That work spanned nine payment gateway integrations, a payout platform with daily settlement reconciliation, a rulebook engine that routes transactions dynamically, invoicing and subscription billing, virtual bank account reconciliation, and a disputes service — along with signed webhook handlers and internal Ops Console tooling.",
-    "Outside of it I build AI voice agents with Vapi — VoxLedger, a live dispute concierge with LLM evaluation and transcript QA — and ship full-stack products with Next.js and PostgreSQL. I use Claude Code and Codex for architecture exploration, debugging, refactoring and code review.",
+export const marqueeItems = {
+  desktop: [
+    "Python · Django · DRF",
+    "Node.js · Express.js",
+    "TypeScript · Next.js",
+    "PostgreSQL · Redis · Prisma",
+    "Vapi Voice AI · Gemini QA",
+    "9 Payment Gateways",
+    "Stripe · Razorpay · Airwallex",
+    "Vitest · Playwright · Docker",
   ],
-  facts: [
-    { value: "9", label: "Payment gateways" },
-    { value: "7+", label: "Projects shipped" },
-    { value: "2026", label: "SIH team leader" },
+  mobile: [
+    "Python · Django",
+    "Node.js",
+    "TypeScript · Next.js",
+    "PostgreSQL",
+    "Vapi Voice AI",
+    "Payment Rails",
   ],
 } as const;
 
-export const experience = [
+export type ExperienceItem = {
+  title: string;
+  org: string;
+  orgUrl: string;
+  logo: string;
+  period: string;
+  current?: boolean;
+  bullets: readonly string[];
+  tags: readonly string[];
+};
+
+export const experience: readonly ExperienceItem[] = [
   {
     title: "Backend Software Engineer Intern",
     org: "Playto",
-    period: "March 2026 — October 2026",
-    description:
-      "Built fintech infrastructure on Django, Django REST Framework, and Next.js: the services that issue invoices, route transactions to the right gateway, move merchant payouts and reconcile what lands in the bank.",
-    highlights: [
+    orgUrl: "https://playto.so/",
+    logo: "/playto-logo.png",
+    period: "MAR. 2026 - OCT. 2026",
+    bullets: [
       "Integrated 9 payment gateways (XPay, Razorpay, PayGlocal, PayU, PayPal, Stax, Whop, Bolt, Stripe) across checkout, refunds, disputes, ACH, wallets, and subscriptions using signed HTTP webhooks and idempotency keys.",
       "Built a payout platform with fee tiers, rolling reserves, FX handling, and CSV exports, plus daily settlement reconciliation for Razorpay, PayU, PayPal, and Whop, replacing manual spreadsheet workflows.",
       "Integrated Airwallex disbursements with beneficiary auto-linking, local-rail form schemas, transfer webhooks, and FX capture, operated through an internal Ops Console.",
@@ -52,41 +87,69 @@ export const experience = [
       "Hardened money paths with Decimal cent precision, unified HMAC verification, and row-level locking; shipped full-stack features across the Next.js checkout and Ops Console.",
     ],
     tags: [
-      "Django",
-      "Django REST Framework",
-      "Next.js",
-      "PostgreSQL",
-      "Webhooks",
-      "Idempotency",
+      "DJANGO",
+      "DRF",
+      "NEXT.JS",
+      "POSTGRESQL",
+      "WEBHOOKS",
+      "IDEMPOTENCY",
+      "RECONCILIATION",
+      "AIRWALLEX",
       "HMAC",
-      "Reconciliation",
     ],
   },
-] as const;
+];
 
-export const projects = [
+export type ProjectItem = {
+  title: string;
+  subtitle?: string;
+  year: string;
+  summary: string;
+  bullets?: readonly string[];
+  stack: readonly string[];
+  href: string;
+  githubHref?: string;
+  featured?: boolean;
+};
+
+export const featuredProjects: readonly ProjectItem[] = [
   {
     title: "VoxLedger",
+    subtitle: "Voice AI Dispute Concierge",
     year: "2026",
+    featured: true,
     summary:
-      "Voice AI dispute concierge. End-to-end Vapi agent (WebRTC & PSTN) backed by Node.js/Express REST APIs, real-time tool calls, PostgreSQL FOR UPDATE locking, Resend emails, KBA guardrails, a 15-check eval suite and Gemini 2.5 Flash transcript QA — plus a React console with SSE live monitoring, SQL analytics, and 58 Vitest + 9 Playwright CI tests.",
+      "End-to-end Vapi (WebRTC & PSTN) voice AI dispute concierge backed by Node.js/Express REST APIs, Neon PostgreSQL FOR UPDATE locking, Gemini 2.5 Flash transcript QA, and an SSE live monitoring React console.",
+    bullets: [
+      "Engineered an end-to-end Vapi (WebRTC & PSTN) voice AI agent backed by Node.js/Express REST APIs, real-time tool-calls (lookup, idempotent disputes, status checks), Resend confirmation emails, and Neon PostgreSQL with FOR UPDATE locking.",
+      "Built low-latency voice prompts with phonetic code confirmation, KBA customer-name guardrails, auto-close rules, a 15-check eval suite, and hybrid rule + Gemini 2.5 Flash LLM-as-a-judge transcript QA generating 3-bullet escalation briefs.",
+      "Built an authenticated React console with SQL analytics aggregations (p50/p95 latency, resolution rate, sentiment/gateway splits), SSE live call monitoring, audio playback, 58 Vitest + 9 Playwright CI tests, deployed on Vercel and Render.",
+    ],
     stack: ["Vapi", "Node.js", "TypeScript", "React", "PostgreSQL", "Gemini 2.5 Flash", "Vitest", "Playwright"],
     href: "https://voxledger-xi.vercel.app/",
     githubHref: "https://github.com/Anuj12Gupta-dev/voxledger",
   },
   {
     title: "PeerPrep",
+    subtitle: "Real-Time Collaborative Coding Platform",
     year: "2025",
+    featured: true,
     summary:
-      "Real-time collaborative coding platform with a shared editor, role-based access, video chat and live problem-solving sessions. Built so peers can practise interviews together.",
+      "Collaborative code editor with real-time WebSocket synchronization, role-based access control for view/edit permissions, live video chat, and shared interview sessions.",
+    bullets: [
+      "Built a collaborative code editor with real-time WebSocket synchronization and role-based access control for view/edit permissions.",
+    ],
     stack: ["React.js", "Next.js", "Node.js", "WebSockets", "MongoDB", "Stream Video", "Clerk"],
     href: "https://peer-prep-one.vercel.app/",
   },
+];
+
+export const moreProjects: readonly ProjectItem[] = [
   {
     title: "Spendly",
     year: "2025",
     summary:
-      "AI-powered expense management platform. Gemini handles categorisation and pattern analysis, surfacing where money actually goes through an analytics dashboard.",
+      "AI-powered expense management platform where Gemini handles categorisation and pattern analysis across an analytics dashboard.",
     stack: ["Next.js", "Gemini AI", "PostgreSQL", "Prisma", "Clerk", "TypeScript"],
     href: "https://spendly-one-rho.vercel.app/",
   },
@@ -94,16 +157,8 @@ export const projects = [
     title: "Socially",
     year: "2025",
     summary:
-      "Full-stack social platform with accounts, rich media posts, likes, bookmarks, comments, notifications and real-time chat. Built for scale on a full-stack TypeScript setup.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Lucia Auth",
-      "Stream Chat",
-      "TanStack Query",
-    ],
+      "Full-stack social platform with accounts, rich media posts, likes, bookmarks, comments, notifications, and real-time chat.",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Lucia Auth", "Stream Chat"],
     href: "https://socially-gilt-seven.vercel.app",
   },
   {
@@ -118,7 +173,7 @@ export const projects = [
     title: "CrowdFund DApp",
     year: "2024",
     summary:
-      "Decentralised crowdfunding where campaigns are created and funded on-chain. Users connect via MetaMask and interact with Ethereum contracts deployed to the Sepolia testnet.",
+      "Decentralised crowdfunding where campaigns are created and funded on-chain via MetaMask and Ethereum Sepolia contracts.",
     stack: ["Next.js", "Solidity", "Ethereum", "Ethers.js", "MetaMask"],
     href: "https://crowdfund-lac.vercel.app/",
   },
@@ -126,22 +181,63 @@ export const projects = [
     title: "Ghumkad Travels",
     year: "2024",
     summary:
-      "AI trip planner that generates complete travel itineraries in seconds — destinations through to daily activity breakdowns.",
+      "AI trip planner that generates complete travel itineraries from destinations through to daily activity breakdowns.",
     stack: ["React", "Node.js", "MongoDB", "JavaScript", "Tailwind CSS"],
     href: "https://ai-travel-planner-two-beta.vercel.app/",
   },
-] as const;
+];
 
-type SkillGroup = {
-  group: string;
-  items: readonly string[];
-  /** Spans the full grid row. Use for the final group so it never orphans. */
-  wide?: boolean;
+export type EducationItem = {
+  institution: string;
+  qualification: string;
+  period: string;
+  honors?: string;
+  note?: string;
+  tags?: readonly string[];
 };
 
-export const skills: readonly SkillGroup[] = [
+export const education: readonly EducationItem[] = [
   {
-    group: "AI & Voice",
+    institution: "Dr. APJ Abdul Kalam Technical University",
+    qualification: "B.Tech in Computer Science and Engineering",
+    period: "2023 - 2027",
+    honors: "CGPA: 7.52",
+    tags: ["Software Engineering", "Data Structures", "Database Systems"],
+  },
+  {
+    institution: "N.L.K Vidya Mandir Inter College",
+    qualification: "Higher Secondary, Class XII",
+    period: "2021 - 2022",
+    honors: "Mathematics & Science",
+  },
+];
+
+export const awards = [
+  {
+    title: "Smart India Hackathon 2026 — Team Leader",
+    subtitle: "College Internal Qualifier",
+    period: "2026",
+  },
+  {
+    title: "Chandigarh University Hackathon",
+    subtitle: "Participant",
+    period: "2025",
+  },
+  {
+    title: "Blockchain Bootcamp",
+    subtitle: "Smart Contracts & Decentralised Systems",
+    period: "2024",
+  },
+] as const;
+
+export type SkillCategory = {
+  category: string;
+  items: readonly string[];
+};
+
+export const skillCategories: readonly SkillCategory[] = [
+  {
+    category: "AI & Voice",
     items: [
       "Prompt Engineering",
       "AI Voice Agents (Vapi)",
@@ -152,13 +248,13 @@ export const skills: readonly SkillGroup[] = [
     ],
   },
   {
-    group: "Languages & Stack",
+    category: "Languages & Stack",
     items: [
       "Node.js",
       "Express.js",
       "Python",
       "Django",
-      "Django REST Framework",
+      "DRF",
       "TypeScript",
       "JavaScript",
       "React.js",
@@ -167,7 +263,7 @@ export const skills: readonly SkillGroup[] = [
     ],
   },
   {
-    group: "Databases & APIs",
+    category: "Databases & APIs",
     items: [
       "PostgreSQL",
       "SQL Aggregations",
@@ -183,7 +279,7 @@ export const skills: readonly SkillGroup[] = [
     ],
   },
   {
-    group: "Payments",
+    category: "Payments",
     items: [
       "Stripe",
       "Razorpay",
@@ -192,15 +288,13 @@ export const skills: readonly SkillGroup[] = [
       "Bolt",
       "PayGlocal",
       "XPay",
-      "Whop",
-      "Stax",
       "Airwallex",
       "Reconciliation",
       "Virtual Bank Accounts",
     ],
   },
   {
-    group: "Testing & Cloud",
+    category: "Testing & Cloud",
     items: [
       "Vitest",
       "Supertest",
@@ -213,162 +307,14 @@ export const skills: readonly SkillGroup[] = [
       "Render",
       "Neon",
     ],
-    wide: true,
   },
 ];
 
-export const education = [
-  {
-    institution: "Dr. A.P.J. Abdul Kalam Technical University",
-    qualification: "B.Tech, Computer Science & Engineering",
-    period: "2023 — 2027",
-    note: "CGPA 7.52. Focus on software development, data structures and modern web technologies.",
-  },
-  {
-    institution: "N.L.K Vidya Mandir Inter College",
-    qualification: "Higher Secondary, Class XII",
-    period: "2021 — 2022",
-    note: "Strong foundation in mathematics and science — where the interest in computer science began.",
-  },
-] as const;
-
-export const recognition = [
-  {
-    title: "Smart India Hackathon 2026",
-    role: "Team Leader — College Internal Qualifier",
-    period: "2026",
-  },
-  {
-    title: "Chandigarh University Hackathon",
-    role: "Participant",
-    period: "2025",
-  },
-  {
-    title: "Blockchain Bootcamp",
-    role: "Smart contracts and decentralised systems",
-    period: "2024",
-  },
-] as const;
-
 export const navItems = [
-  { label: "Profile", href: "#profile" },
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#work" },
-  { label: "Capabilities", href: "#capabilities" },
+  { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
-  { label: "Recognition", href: "#recognition" },
+  { label: "Skills", href: "#skills" },
+  { label: "GitHub", href: "#contributions" },
   { label: "Contact", href: "#contact" },
-] as const;
-
-/**
- * Skills reframed as engineering capabilities. Every item from the
- * résumé's skills list is preserved here, grouped by what it lets me
- * build rather than by category label.
- */
-export const capabilities = [
-  {
-    icon: "payments",
-    title: "Payment Infrastructure",
-    blurb:
-      "Nine gateway integrations across checkout, refunds, disputes, ACH, wallets and subscriptions, plus Airwallex disbursements and virtual bank account reconciliation.",
-    items: [
-      "XPay",
-      "Razorpay",
-      "PayU",
-      "PayGlocal",
-      "PayPal",
-      "Stripe",
-      "Bolt",
-      "Whop",
-      "Stax",
-      "Airwallex",
-      "Reconciliation",
-      "Virtual Bank Accounts",
-    ],
-  },
-  {
-    icon: "server",
-    title: "Backend & APIs",
-    blurb:
-      "REST services, signed webhook handlers and rule engines on Django REST Framework and Node, designed for retries, idempotency and row-level locking.",
-    items: [
-      "Django",
-      "Django REST Framework",
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "Webhooks",
-      "SSE",
-      "WebSockets",
-    ],
-  },
-  {
-    icon: "sparkle",
-    title: "AI & Voice Agents",
-    blurb:
-      "Production Vapi voice agents with prompt engineering, LLM evaluation and Gemini transcript QA, plus Claude Code and Codex for rapid debugging and review.",
-    items: [
-      "Vapi",
-      "Prompt Engineering",
-      "LLM Evaluation",
-      "Gemini",
-      "Transcript QA",
-      "Claude Code",
-      "Codex",
-    ],
-  },
-  {
-    icon: "database",
-    title: "Data & Persistence",
-    blurb:
-      "Relational schema design for financial records and SQL analytics, plus document stores and caching where the shape of the data earns it.",
-    items: ["PostgreSQL", "SQL Aggregations", "MongoDB", "Redis", "Prisma", "SQL"],
-  },
-  {
-    icon: "code",
-    title: "Languages",
-    blurb:
-      "Python for services, TypeScript across the stack, and the fundamentals underneath both.",
-    items: ["Python", "TypeScript", "JavaScript", "Java", "C", "C++"],
-  },
-  {
-    icon: "layout",
-    title: "Frontend Systems",
-    blurb:
-      "Internal operations consoles and product interfaces — the screens that make backend systems operable.",
-    items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query"],
-  },
-  {
-    icon: "gauge",
-    title: "Testing, CI & Cloud",
-    blurb:
-      "Automated tests, CI and deployment — plus the dashboards and request tooling that show what production is doing.",
-    items: [
-      "Vitest",
-      "Supertest",
-      "Playwright",
-      "GitHub Actions CI",
-      "Docker",
-      "Git",
-      "Postman",
-      "Grafana",
-      "Vercel",
-      "Render",
-      "Neon",
-    ],
-  },
-  {
-    icon: "shield",
-    title: "Auth & Integrations",
-    blurb:
-      "Session and identity flows, third-party service wiring, and the plumbing that connects products to the outside world.",
-    items: ["Clerk", "Lucia Auth", "Google OAuth", "Stream Video", "Stream Chat", "UploadThing", "Resend"],
-  },
-] as const;
-
-/** Headline metrics for the hero trust strip. */
-export const metrics = [
-  { value: "9", label: "Payment gateways integrated" },
-  { value: "7+", label: "Products shipped to production" },
-  { value: "2026", label: "SIH team leader" },
 ] as const;

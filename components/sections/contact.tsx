@@ -1,105 +1,124 @@
 import { profile } from "@/lib/content";
-import { ArrowRight, ArrowUpRight, Badge, Container } from "@/components/ui";
-import { Icon, type IconKey } from "@/components/icons";
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
+import { GridBackdrop } from "@/components/editorial-ui";
+import { Icon } from "@/components/icons";
 
-const CHANNELS: readonly {
-  icon: IconKey;
-  label: string;
-  value: string;
-  href: string;
-  external?: boolean;
-}[] = [
-  { icon: "mail", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { icon: "phone", label: "Phone", value: profile.phone, href: profile.phoneHref },
+const SOCIAL_ROWS = [
   {
-    icon: "github",
-    label: "GitHub",
-    value: profile.githubHandle,
+    icon: "github" as const,
+    label: profile.githubHandle,
     href: profile.github,
-    external: true,
+    suffix: "↗",
   },
   {
-    icon: "linkedin",
-    label: "LinkedIn",
-    value: profile.linkedinHandle,
+    icon: "linkedin" as const,
+    label: profile.linkedinHandle,
     href: profile.linkedin,
-    external: true,
+    suffix: "↗",
   },
-];
+  {
+    icon: "phone" as const,
+    label: profile.phone,
+    href: profile.phoneHref,
+    suffix: "↗",
+  },
+] as const;
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24">
-      <Container>
-        <div className="pb-20 md:pb-28 lg:pb-32">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-card border border-line bg-surface px-6 py-14 text-center shadow-card sm:px-10 sm:py-18">
-              {/* blueprint texture inside the CTA slab */}
-              <div aria-hidden className="pointer-events-none absolute inset-0">
-                <div className="dot-field fade-edges absolute inset-0" />
-              </div>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="snap-start relative mt-20 scroll-mt-20 overflow-hidden border-t border-line px-5.5 pt-16 pb-16 md:mt-24 md:px-16 md:pt-21 md:pb-20"
+    >
+      <GridBackdrop />
 
-              <div className="relative">
-                <Badge>Contact</Badge>
-                <h2
-                  id="contact-heading"
-                  className="mx-auto mt-5 max-w-2xl text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.08] tracking-[-0.035em]"
-                >
-                  Let&rsquo;s build something worth shipping
-                </h2>
-                <p className="mx-auto mt-5 max-w-xl text-[16.5px] leading-[1.65] text-body">
-                  I&rsquo;m open to full-time roles, internships and collaborations. The
-                  fastest route is a direct email.
-                </p>
+      <div className="relative grid items-start gap-12 md:grid-cols-[1fr_380px] md:gap-20">
+        <div>
+          <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
+            <span
+              aria-hidden="true"
+              className="animate-blip h-1.5 w-1.5 rounded-full bg-accent"
+            />
+            <span>07 — Get in touch</span>
+          </div>
 
-                <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper shadow-soft transition-all duration-300 hover:-translate-y-px hover:shadow-card"
-                  >
-                    Start a conversation
-                    <ArrowRight className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </a>
-                  <a
-                    href={profile.resume}
-                    download
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-6 py-3 text-[15px] font-medium text-ink shadow-soft transition-all duration-300 hover:-translate-y-px hover:border-line-2 hover:shadow-card"
-                  >
-                    <Icon name="download" className="size-4" />
-                    Download résumé
-                  </a>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+          <h2
+            id="contact-heading"
+            className="mt-6.5 max-w-[13ch] text-[40px] leading-[0.96] font-medium tracking-[-0.045em] md:text-[84px] md:leading-[0.92] md:tracking-[-0.05em]"
+          >
+            {profile.contactHeadline.pre}
+            <em className="font-normal italic text-accent">
+              {profile.contactHeadline.accent}
+            </em>
+            {profile.contactHeadline.post}
+          </h2>
 
-          <RevealGroup className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {CHANNELS.map((c) => (
-              <RevealItem key={c.label} className="h-full">
-                <a
-                  href={c.href}
-                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="card card-hover group flex h-full items-center gap-4 p-5"
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-tile border border-line bg-sunken text-ink">
-                    <Icon name={c.icon} className="size-[19px]" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="eyebrow block">{c.label}</span>
-                    {/* Contact details must stay readable in full — break
-                        rather than truncate when the column is narrow. */}
-                    <span className="mt-1.5 block text-[13.5px] break-all text-ink">
-                      {c.value}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
-                </a>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <p className="mt-7 max-w-[46ch] text-lg font-light text-dim md:mt-8 md:text-xl">
+            {profile.contactBlurb}
+          </p>
+
+          <a
+            href={`mailto:${profile.email}`}
+            className="mt-8 inline-block break-all border-b-2 border-accent text-[24px] font-medium tracking-tight text-foreground transition-colors hover:text-accent md:text-[40px]"
+          >
+            {profile.email}
+          </a>
         </div>
-      </Container>
+
+        <div className="flex flex-col gap-2.5 md:pt-12">
+          {/* Primary Resume Download */}
+          <a
+            href={profile.resume}
+            download={profile.resumeDownloadName}
+            className="flex items-center justify-between rounded-sm border border-accent bg-accent/5 px-5 py-4.5 font-mono text-xs uppercase tracking-[0.08em] text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <span className="flex items-center gap-2.5">
+              <Icon name="download" className="h-4 w-4" />
+              Download Resume (PDF)
+            </span>
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          {/* View Resume in Browser */}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between rounded-sm border border-line px-5 py-4.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground transition-colors hover:border-accent hover:bg-accent/5 hover:text-accent"
+          >
+            <span className="flex items-center gap-2.5">
+              <Icon name="layout" className="h-4 w-4" />
+              View Resume
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          {SOCIAL_ROWS.map((row) => (
+            <a
+              key={row.label}
+              href={row.href}
+              {...(row.href.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="flex items-center justify-between rounded-sm border border-line px-5 py-4.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground transition-colors hover:border-accent hover:bg-accent/5 hover:text-accent"
+            >
+              <span className="flex items-center gap-2.5">
+                <Icon name={row.icon} className="h-4 w-4" />
+                {row.label}
+              </span>
+              <span aria-hidden="true">{row.suffix}</span>
+            </a>
+          ))}
+
+          <div className="mt-3 rounded-sm border border-line px-5 py-4 font-mono text-[11px] leading-[1.7] text-dim">
+            FOR RECRUITERS
+            <br />
+            <span className="text-foreground">{profile.recruiterNote.role}</span>
+            <br />
+            {profile.recruiterNote.focus}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

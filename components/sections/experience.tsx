@@ -1,72 +1,97 @@
+import Image from "next/image";
 import { experience } from "@/lib/content";
-import { Badge, Card, Container, SectionHeader, Tag } from "@/components/ui";
-import { PipelineDiagram } from "@/components/illustrations/pipeline";
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
+import { SectionHeading } from "@/components/editorial-ui";
+import { Reveal } from "@/components/reveal";
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-24">
-      <Container>
-        <div className="py-20 md:py-28 lg:py-32">
-          <Reveal>
-            <SectionHeader
-              id="experience-heading"
-              badge="Experience"
-              align="center"
-              title="Fintech infrastructure, in production"
-              lede="Backend engineering on live payment rails — where a failed webhook is a real reconciliation problem and a rounding error is a real rupee."
-            />
-          </Reveal>
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="snap-start scroll-mt-20 px-5.5 md:px-16"
+    >
+      <SectionHeading id="experience-heading" label="01 - Experience" />
 
-          {/* the lifecycle this role owns */}
-          <Reveal delay={0.1}>
-            <div className="mt-14 overflow-hidden rounded-card border border-line bg-surface px-5 py-7 shadow-soft sm:px-10 sm:py-8">
-              <PipelineDiagram className="mx-auto h-auto w-full max-w-[860px]" />
+      <div>
+        {experience.map((item, idx) => (
+          <Reveal key={item.org} delay={idx * 0.04}>
+            <div className="group grid grid-cols-1 gap-3 border-t border-line py-5 transition-colors md:grid-cols-[180px_1fr_260px] md:gap-8 md:py-7 md:hover:bg-panel">
+              <div className="font-mono text-[11px] leading-relaxed text-dim">
+                {item.period}
+                {item.current ? (
+                  <>
+                    <br />
+                    <span className="text-accent">CURRENT</span>
+                  </>
+                ) : null}
+              </div>
+
+              <div>
+                <div className="flex items-center gap-3.5">
+                  <a
+                    href={item.orgUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.org} website`}
+                    className="shrink-0"
+                  >
+                    <Image
+                      src={item.logo}
+                      alt={`${item.org} logo`}
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 rounded-sm border border-line bg-panel object-contain p-1.5 grayscale transition-all duration-300 group-hover:border-accent group-hover:grayscale-0"
+                    />
+                  </a>
+                  <div>
+                    <h3 className="text-xl font-medium tracking-tight md:text-[25px]">
+                      {item.title}
+                    </h3>
+                    <div className="mt-0.5 flex items-center gap-2 font-light">
+                      <a
+                        href={item.orgUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-foreground underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                      >
+                        {item.org}
+                        <span aria-hidden="true" className="font-mono text-xs text-accent">
+                          ↗
+                        </span>
+                      </a>
+                      <span className="font-mono text-[10px] text-dim">
+                        playto.so
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul className="mt-4 space-y-2.5 text-[14.5px] leading-[1.6] font-light text-dim md:text-[15px]">
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-4">
+                      <span aria-hidden="true" className="shrink-0 text-accent">
+                        -
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-2 flex flex-wrap content-start items-start gap-1.5 md:mt-0 md:justify-end">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-dim transition-colors duration-300 hover:border-accent hover:bg-accent/5 hover:text-accent"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </Reveal>
-
-          {/* the role */}
-          {experience.map((role) => (
-            <Reveal key={role.title} delay={0.14}>
-              <Card className="mt-6 overflow-hidden">
-                <div className="flex flex-col gap-4 border-b border-line p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
-                  <div>
-                    <h3 className="text-[22px] tracking-[-0.025em]">{role.title}</h3>
-                    <p className="mt-1.5 text-[15px] text-body">{role.org}</p>
-                  </div>
-                  <Badge className="w-fit shrink-0">{role.period}</Badge>
-                </div>
-
-                <div className="p-6 sm:p-8">
-                  <p className="measure text-[16px] leading-[1.7] text-body">
-                    {role.description}
-                  </p>
-
-                  <RevealGroup className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-                    {role.highlights.map((point) => (
-                      <RevealItem key={point}>
-                        <div className="flex gap-3.5">
-                          <span
-                            aria-hidden
-                            className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent"
-                          />
-                          <p className="text-[15px] leading-[1.6] text-body">{point}</p>
-                        </div>
-                      </RevealItem>
-                    ))}
-                  </RevealGroup>
-
-                  <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
-                    {role.tags.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </div>
-                </div>
-              </Card>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
+        ))}
+      </div>
     </section>
   );
 }

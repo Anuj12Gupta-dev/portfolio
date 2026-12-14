@@ -1,15 +1,15 @@
-import { SiteHeader } from "@/components/site-header";
 import { MotionProvider } from "@/components/motion-provider";
+import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { DottedBand } from "@/components/ui";
 import { Hero } from "@/components/sections/hero";
-import { Profile } from "@/components/sections/profile";
+import { Marquee } from "@/components/sections/marquee";
 import { Experience } from "@/components/sections/experience";
-import { Work } from "@/components/sections/work";
-import { Capabilities } from "@/components/sections/capabilities";
-import { Credentials } from "@/components/sections/credentials";
+import { Projects } from "@/components/sections/projects";
+import { EducationAndAwards } from "@/components/sections/education-awards";
+import { Skills } from "@/components/sections/skills";
+import { GitHubContributions } from "@/components/sections/github-contributions";
 import { Contact } from "@/components/sections/contact";
-import { profile, projects } from "@/lib/content";
+import { experience, featuredProjects, profile } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -17,16 +17,14 @@ export default function Home() {
       <SiteHeader />
 
       <MotionProvider>
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <Hero />
-          <Profile />
-          <DottedBand />
+          <Marquee />
           <Experience />
-          <DottedBand />
-          <Work />
-          <Capabilities />
-          <DottedBand />
-          <Credentials />
+          <Projects />
+          <EducationAndAwards />
+          <Skills />
+          <GitHubContributions />
           <Contact />
         </main>
       </MotionProvider>
@@ -43,8 +41,12 @@ export default function Home() {
             jobTitle: profile.role,
             email: `mailto:${profile.email}`,
             telephone: profile.phone,
-            url: "https://anuj-gupta-dev.vercel.app",
             sameAs: [profile.linkedin, profile.github],
+            worksFor: {
+              "@type": "Organization",
+              name: experience[0].org,
+              url: experience[0].orgUrl,
+            },
             address: {
               "@type": "PostalAddress",
               addressLocality: "Kanpur",
@@ -55,23 +57,10 @@ export default function Home() {
               "@type": "CollegeOrUniversity",
               name: "Dr. A.P.J. Abdul Kalam Technical University",
             },
-            knowsAbout: [
-              "Node.js",
-              "Django",
-              "Django REST Framework",
-              "Payment gateway integration",
-              "Vapi",
-              "AI Voice Agents",
-              "LLM Evaluation",
-              "Python",
-              "PostgreSQL",
-              "Next.js",
-              "TypeScript",
-            ],
-            subjectOf: projects.map((p) => ({
+            subjectOf: featuredProjects.map((project) => ({
               "@type": "SoftwareApplication",
-              name: p.title,
-              url: p.href,
+              name: project.title,
+              url: project.href,
               applicationCategory: "WebApplication",
             })),
           }),

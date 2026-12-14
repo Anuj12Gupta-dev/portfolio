@@ -1,94 +1,86 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-const siteUrl = "https://anuj-gupta-dev.vercel.app";
 const description =
-  "Backend engineer experienced in AI voice agents (Vapi, Gemini transcript QA), Node.js and Django REST APIs, PostgreSQL analytics, and fintech payment systems — 9 gateway integrations, payouts and reconciliation.";
+  "Anuj Gupta — Backend Software Engineer Intern at Playto. Experienced in fintech payment infrastructure (9 gateways, payouts, reconciliation), Node.js/Django REST APIs, PostgreSQL analytics, and Vapi AI voice agents.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
   title: {
-    default: "Anuj Gupta — Backend Engineer",
+    default: "Anuj Gupta — Backend Software Engineer",
     template: "%s — Anuj Gupta",
   },
   description,
   keywords: [
     "Anuj Gupta",
-    "Backend Engineer",
+    "Backend Software Engineer",
+    "Playto",
     "Django",
     "Django REST Framework",
-    "Fintech",
-    "Payment gateway integration",
-    "Next.js",
-    "TypeScript",
-    "PostgreSQL",
-    "Vapi",
-    "Voice AI",
-    "LLM Evaluation",
     "Node.js",
     "Express.js",
-    "Stripe",
-    "Razorpay",
-    "Airwallex",
+    "PostgreSQL",
+    "Payment Gateways",
+    "Vapi",
+    "Voice AI",
+    "Next.js",
+    "TypeScript",
   ],
-  authors: [{ name: "Anuj Gupta", url: siteUrl }],
+  authors: [{ name: "Anuj Gupta" }],
   creator: "Anuj Gupta",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: siteUrl,
     siteName: "Anuj Gupta",
-    title: "Anuj Gupta — Backend Engineer",
+    title: "Anuj Gupta — Backend Software Engineer",
     description,
     locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Anuj Gupta — Backend Engineer",
-    description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e9eae6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f14" },
-  ],
+  themeColor: "#0a1010",
 };
 
 /**
- * Applies the stored theme before first paint. Light is the default —
- * an absent preference is not treated as "follow the OS", so the site
- * always opens in its intended default.
+ * Prevents flash of un-themed content before first paint.
+ * Dark theme is the unconditional default (independent of OS preference);
+ * only an explicit "light" selection in localStorage switches to light mode.
  */
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})()`;
+const fouchPreventionScript = `(function(){try{var s=localStorage.getItem("color-scheme");var t=s==="light"?"light":"dark";var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",t);document.documentElement.setAttribute("data-theme",t);}catch(e){}})()`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} snap-y snap-proximity`}
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <meta name="color-scheme" content="dark" />
+        <script dangerouslySetInnerHTML={{ __html: fouchPreventionScript }} />
       </head>
-      <body className="font-sans">
+      <body className="min-h-screen font-sans transition-colors duration-300">
         <a
-          href="#profile"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-paper"
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-accent-foreground"
         >
           Skip to content
         </a>

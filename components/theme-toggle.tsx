@@ -1,15 +1,22 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-type Theme = "light" | "dark";
+type Scheme = "light" | "dark";
 
-/**
- * The document element is the source of truth — an inline script in
- * <head> sets `data-theme` before first paint. Rather than mirroring
- * that into component state (which would mean a setState-in-effect and
- * a render after hydration), this subscribes to the attribute itself.
- */
+const STORAGE_KEY = "color-scheme";
+
+function readRenderedScheme(): Scheme {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+function applyScheme(scheme: Scheme) {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  meta?.setAttribute("content", scheme);
+  document.documentElement.setAttribute("data-theme", scheme);
+}
+
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
@@ -19,59 +26,73 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-const readTheme = (): Theme =>
-  document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+export function useColorScheme(): Scheme {
+  return useSyncExternalStore(subscribe, readRenderedScheme, () => "dark");
+}
 
-/** Light is the documented default, so that is what the server renders. */
-const serverTheme = (): Theme => "light";
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const rendered = useColorScheme();
 
-export function ThemeToggle({ className }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, readTheme, serverTheme);
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        const next: Scheme = e.newValue === "light" ? "light" : "dark";
+        applyScheme(next);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
 
   const toggle = useCallback(() => {
-    const next: Theme = readTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
+    const current = readRenderedScheme();
+    const next: Scheme = current === "dark" ? "light" : "dark";
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      /* private mode — the toggle still works for this session */
+      /* private mode — session toggle still works */
     }
+    applyScheme(next);
   }, []);
+
+  const nextLabel = rendered === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-      className={`inline-flex size-9 items-center justify-center rounded-[10px] border border-line bg-surface text-muted shadow-soft transition-colors duration-300 hover:border-line-2 hover:text-ink ${className ?? ""}`}
+      aria-label={nextLabel}
+      className={`relative flex h-10 w-10 cursor-pointer items-center justify-center text-dim transition-opacity hover:opacity-75 ${className}`}
     >
-      {/* Both glyphs render; CSS picks one, so the button is correct
-          even before hydration. */}
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="size-4.5 [html[data-theme='dark']_&]:hidden"
-        aria-hidden
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="hidden size-4.5 [html[data-theme='dark']_&]:block"
-        aria-hidden
-      >
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-      </svg>
+      <span className="relative block h-5 w-5" aria-hidden="true">
+        {/* Sun (shown in light mode) */}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="absolute inset-0 h-5 w-5 rotate-0 scale-100 opacity-100 transition-all duration-300 [html[data-theme='dark']_&]:rotate-90 [html[data-theme='dark']_&]:scale-0 [html[data-theme='dark']_&]:opacity-0"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        {/* Moon (shown in dark mode) */}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="absolute inset-0 h-5 w-5 -rotate-90 scale-0 opacity-0 transition-all duration-300 [html[data-theme='dark']_&]:rotate-0 [html[data-theme='dark']_&]:scale-100 [html[data-theme='dark']_&]:opacity-100"
+        >
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+      </span>
     </button>
   );
 }
