@@ -8,6 +8,7 @@ import { Projects } from "@/components/sections/projects";
 import { EducationAndAwards } from "@/components/sections/education-awards";
 import { Skills } from "@/components/sections/skills";
 import { GitHubContributions } from "@/components/sections/github-contributions";
+import { VisitorsInsights } from "@/components/sections/visitors-insights";
 import { Contact } from "@/components/sections/contact";
 import { experience, featuredProjects, profile } from "@/lib/content";
 
@@ -25,6 +26,7 @@ export default function Home() {
           <EducationAndAwards />
           <Skills />
           <GitHubContributions />
+          <VisitorsInsights />
           <Contact />
         </main>
       </MotionProvider>

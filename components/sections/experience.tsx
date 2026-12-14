@@ -2,6 +2,7 @@ import Image from "next/image";
 import { experience } from "@/lib/content";
 import { SectionHeading } from "@/components/editorial-ui";
 import { Reveal } from "@/components/reveal";
+import { CursorMascot } from "@/components/cursor-mascot";
 
 export function Experience() {
   return (
@@ -10,7 +11,12 @@ export function Experience() {
       aria-labelledby="experience-heading"
       className="snap-start scroll-mt-20 px-5.5 md:px-16"
     >
-      <SectionHeading id="experience-heading" label="01 - Experience" />
+      <div className="relative">
+        <SectionHeading id="experience-heading" label="01 - Experience" />
+        <div className="absolute right-2 bottom-[-1px] z-10 origin-bottom-right scale-85 sm:right-4 sm:scale-100">
+          <CursorMascot />
+        </div>
+      </div>
 
       <div>
         {experience.map((item, idx) => (

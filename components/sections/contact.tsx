@@ -39,7 +39,7 @@ export function Contact() {
               aria-hidden="true"
               className="animate-blip h-1.5 w-1.5 rounded-full bg-accent"
             />
-            <span>07 — Get in touch</span>
+            <span>08 — Get in touch</span>
           </div>
 
           <h2

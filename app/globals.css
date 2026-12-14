@@ -253,3 +253,100 @@ html:not([data-theme="light"]) body::before {
     animation: magnetic-burst-dot 0.55s ease-out forwards;
   }
 }
+
+/* ============================================================
+   CURSOR-TRACKING EDITORIAL MASCOT
+   ============================================================ */
+@keyframes mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.portfolio-mascot {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 72px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio-mascot-svg {
+  width: 72px;
+  height: 60px;
+  display: block;
+  overflow: visible;
+}
+
+.portfolio-mascot-body {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: transform 0.38s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+.portfolio-mascot-face {
+  transform: translate(
+    calc(var(--look-x, 0) * 3px),
+    calc(var(--look-y, 0) * 2px)
+  );
+  transition: transform 0.14s ease-out;
+}
+
+.portfolio-mascot-cheek {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.portfolio-mascot-hands {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: transform 0.2s ease;
+}
+
+.portfolio-mascot-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: mascot-blink 5.4s infinite;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-mascot:hover .portfolio-mascot-cheek,
+  .portfolio-mascot:focus-visible .portfolio-mascot-cheek {
+    opacity: 0.45;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-mascot:hover .portfolio-mascot-body {
+      transform: translateY(-3px) rotate(2deg);
+    }
+  }
+}
+
+.portfolio-mascot[data-ducking] .portfolio-mascot-body {
+  transform: translateY(34px);
+  transition: transform 0.17s cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.portfolio-mascot[data-ducking] .portfolio-mascot-hands {
+  transform: scale(0.94, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-mascot-body,
+  .portfolio-mascot-face,
+  .portfolio-mascot-hands {
+    transition: none;
+  }
+}
+

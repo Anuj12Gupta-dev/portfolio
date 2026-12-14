@@ -316,5 +316,6 @@ export const navItems = [
   { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
   { label: "GitHub", href: "#contributions" },
+  { label: "Insights", href: "#visitors" },
   { label: "Contact", href: "#contact" },
 ] as const;
